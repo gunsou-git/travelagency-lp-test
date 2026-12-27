@@ -93,10 +93,11 @@
 
 ## お問い合わせボタン
 
-ボタン（3か所）は、いまはページ下部のお問い合わせ欄（`#contact`）に移動するだけです。入力フォームはまだありません。公開前に、次のどちらかにしてください。
+ボタン（3か所）を押すと、次の Google フォームが新しいタブで開きます。
 
-- 旅行会社様専用のフォームを作ってページに組み込む
-- 既存フォームの URL に `href` を差し替える
+https://docs.google.com/forms/d/e/1FAIpQLSeWeDErUKLG2LrNU-3RZR8VerpL6jrPxVQhpihnXhca6Pcowg/viewform
+
+フォームを変えるときは、`travel-agency-lp.html` 内の3か所の `href` を差し替えてください。
 
 ## デザインの元データ
 
