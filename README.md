@@ -13,6 +13,9 @@
 | ファイル | 内容 |
 | --- | --- |
 | `travel-agency-lp.html` | LP本体。CSS とロゴ（SVG）を埋め込んであり、このファイルだけで表示できます。外部の画像・フォント・スクリプトは読み込みません |
+| `index.html` | トップURLからLPへ移動させるページ |
+| `sitemap.xml` | 検索エンジン向けのサイトマップ |
+| `_config.yml` | README を公開サイトに出さないための GitHub Pages の設定 |
 | `README.md` | このファイル |
 
 ## 見かた
@@ -33,57 +36,26 @@
 10. お問い合わせ（`#contact`）
 11. フッター
 
-## 検索エンジンにインデックスさせない設定
+## 検索エンジン向けの設定（SEO）
 
-`<head>` に次の指定を入れています。
+検索結果に表示する設定です（2026-12-27 に noindex から変更）。
 
-```html
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-<meta name="bingbot" content="noindex, nofollow, noarchive">
-```
+- `<head>`：title、description、robots（`index, follow`）、canonical、OGP、構造化データ（会社・サービス）
+- `sitemap.xml`：Google Search Console で送信してください
+- 公開URL：https://gunsou-git.github.io/travelagency-lp-test/travel-agency-lp.html
 
-| 指定 | 意味 |
-| --- | --- |
-| `noindex` | 検索結果に表示しない |
-| `nofollow` | ページ内のリンクをたどらない |
-| `noarchive` | キャッシュを残さない |
-| `nosnippet` | 検索結果に説明文を出さない |
-| `noimageindex` | ページ内の画像を画像検索に出さない |
+**URL を変えるとき**は、`travel-agency-lp.html`（canonical・og:url・構造化データ）、`index.html`、`sitemap.xml` の URL を書き換えてください。
 
-### 公開するときの注意
+**検索から外すとき**は、robots の `index, follow` を `noindex` に変えてください。robots.txt で止めると noindex が読まれないので、使わないでください。
 
-- **robots.txt でこのページを `Disallow` にしないでください。** クロールを止めると、検索エンジンが上の noindex を読めなくなります。そのため、URL だけが検索結果に残ることがあります。
-- **サーバー側でもヘッダーを返すと確実です。** 例（Apache の `.htaccess`）：
+## 公開内容の確認
 
-  ```apache
-  <Files "travel-agency-lp.html">
-    Header set X-Robots-Tag "noindex, nofollow, noarchive"
-  </Files>
-  ```
+決まっていない条件は「お問い合わせ時／お打ち合わせ時にご案内します」としています。決まったら具体的な内容に書き換えてください。
 
-  nginx の場合：
-
-  ```nginx
-  location = /travel-agency-lp.html {
-    add_header X-Robots-Tag "noindex, nofollow, noarchive";
-  }
-  ```
-
-- **noindex は、指示に従う検索エンジンにしか効きません。** 社外に見せたくない段階では、Basic認証などでパスワードをかけてください。
-- **確認方法**：公開後、Google Search Console の「URL検査」で「noindex タグによって除外されました」と出ればOKです。
-
-## 公開前に埋める項目
-
-ページ内の `[ ]` は、社内で決まっていない条件の仮置きです。公開前に書き換えてください。
-
-| 場所 | 仮置き |
-| --- | --- |
-| POINT 03 | `[請求書払いの条件：締め日・支払日]` |
-| 安心して乗車できる仕組み | `[対象サービス・待機時間などの条件]`（安心プラン） |
-| よくあるご質問 | `[手数料・NET料金の条件]` |
-| よくあるご質問 | `[締め日・支払日・与信の条件]` |
-| よくあるご質問 | `[海外の旅行会社様との契約・請求の条件]` |
+- 請求書払いの締め日・支払日・与信
+- 安心プランの対象サービス・待機時間
+- 手数料・NET料金
+- 海外の旅行会社様との契約・請求
 
 あわせて、次の内容が現在の運用と合っているか確認してください。
 

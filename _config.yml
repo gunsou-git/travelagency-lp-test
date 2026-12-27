@@ -1,0 +1,3 @@
+# README は社内向けの説明なので、公開サイトには出さない
+exclude:
+  - README.md
